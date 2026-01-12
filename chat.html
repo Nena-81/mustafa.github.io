@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع الدردشة</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+}
+#chat {
+  width: 90%;
+  max-width: 400px;
+  margin: 50px auto;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+#messages {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+input {
+  width: 75%;
+  padding: 8px;
+}
+button {
+  padding: 8px;
+}
+</style>
+</head>
+<body>
+<script>
+function send() {
+  let msg = document.getElementById("msg").value;
+  if (msg === "") return;
+
+  let messages = document.getElementById("messages");
+  let div = document.createElement("div");
+  div.textContent = msg;
+
+  messages.appendChild(div);
+  document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>
+
+<div id="chat">
+  <h3>الدردشة</h3>
+  <div id="messages"></div>
+  <input id="msg" placeholder="اكتب رسالة">
+  <button onclick="send()">إرسال</button>
+</div>
+
